@@ -75,9 +75,7 @@ export function App() {
       <header className="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <a href="#top" className="flex items-center gap-2 font-bold tracking-tight">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500 text-slate-950">
-              <Code2 className="h-4.5 w-4.5" />
-            </span>
+            <img src="/logo.png" alt="Sairaj Shinde logo" className="h-8 w-8 rounded-lg" />
             <span>{PROFILE.handle}</span>
           </a>
 
