@@ -104,7 +104,7 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     stack: ["Angular 22", "TypeScript", "Express", "MongoDB", "Redis", "Tailwind v4"],
     githubUrl: "https://github.com/sairajshinde/PulseQueue",
-    accent: "from-[#4f1904] to-[#a75a38]",
+    accent: "from-[#122311] to-[#ad8820]",
     demoAccounts: [
       { role: "Admin", email: "admin@pulsequeue.io", password: "Password123!" },
       { role: "Operator", email: "operator@pulsequeue.io", password: "Password123!" },
@@ -128,7 +128,7 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     stack: ["Angular 22", "TypeScript", "Express", "MySQL", "Sequelize", "Redis", "Docker"],
     githubUrl: "https://github.com/sairajshinde/DistriFlow",
-    accent: "from-[#762c0a] to-[#e7b97f]",
+    accent: "from-[#444f24] to-[#b6bbd9]",
     demoAccounts: [
       { role: "Admin", email: "admin@distriflow.io", password: "Password123!" },
       { role: "Distributor", email: "distributor@distriflow.io", password: "Password123!" },
@@ -152,7 +152,7 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     stack: ["Angular 22", "TypeScript", "Express", "MongoDB", "Redis", "Tailwind v4"],
     githubUrl: "https://github.com/sairajshinde/ScaleCart",
-    accent: "from-[#a75a38] to-[#762c0a]",
+    accent: "from-[#90844a] to-[#ad8820]",
     demoAccounts: [
       { role: "Customer", email: "customer@scalecart.io", password: "Password123!" },
       { role: "Admin", email: "admin@scalecart.io", password: "Password123!" },
@@ -175,7 +175,7 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     stack: ["React 19", "TypeScript", "Express", "MongoDB", "Tailwind v4"],
     githubUrl: "https://github.com/sairajshinde/VaultLedger",
-    accent: "from-[#4f1904] to-[#e7b97f]",
+    accent: "from-[#212413] to-[#90844a]",
     demoAccounts: [
       { role: "Customer", email: "customer@vaultledger.io", password: "Password123!" },
       { role: "Admin", email: "admin@vaultledger.io", password: "Password123!" },
@@ -222,7 +222,7 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     stack: ["Angular 18", "TypeScript", "RxJS", "Express", "MongoDB"],
     githubUrl: "https://github.com/sairajshinde/SprintSync",
-    accent: "from-[#762c0a] to-[#a75a38]",
+    accent: "from-[#444f24] to-[#90844a]",
     demoAccounts: [
       { role: "Admin", email: "admin@sprintsync.io", password: "Password123!" },
       { role: "Member", email: "member@sprintsync.io", password: "Password123!" },
@@ -245,7 +245,7 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     stack: ["Angular 18", "TypeScript", "RxJS", "Express", "MongoDB"],
     githubUrl: "https://github.com/sairajshinde/WealthPulse",
-    accent: "from-[#a75a38] to-[#e7b97f]",
+    accent: "from-[#ad8820] to-[#b6bbd9]",
     demoAccounts: [
       { role: "Investor", email: "investor@wealthpulse.io", password: "Password123!" },
     ],
