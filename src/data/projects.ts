@@ -104,7 +104,7 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     stack: ["Angular 22", "TypeScript", "Express", "MongoDB", "Redis", "Tailwind v4"],
     githubUrl: "https://github.com/sairajshinde/PulseQueue",
-    accent: "from-emerald-500 to-teal-600",
+    accent: "from-[#4f1904] to-[#a75a38]",
     demoAccounts: [
       { role: "Admin", email: "admin@pulsequeue.io", password: "Password123!" },
       { role: "Operator", email: "operator@pulsequeue.io", password: "Password123!" },
@@ -128,7 +128,7 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     stack: ["Angular 22", "TypeScript", "Express", "MySQL", "Sequelize", "Redis", "Docker"],
     githubUrl: "https://github.com/sairajshinde/DistriFlow",
-    accent: "from-indigo-500 to-blue-600",
+    accent: "from-[#762c0a] to-[#e7b97f]",
     demoAccounts: [
       { role: "Admin", email: "admin@distriflow.io", password: "Password123!" },
       { role: "Distributor", email: "distributor@distriflow.io", password: "Password123!" },
@@ -152,7 +152,7 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     stack: ["Angular 22", "TypeScript", "Express", "MongoDB", "Redis", "Tailwind v4"],
     githubUrl: "https://github.com/sairajshinde/ScaleCart",
-    accent: "from-violet-500 to-purple-600",
+    accent: "from-[#a75a38] to-[#762c0a]",
     demoAccounts: [
       { role: "Customer", email: "customer@scalecart.io", password: "Password123!" },
       { role: "Admin", email: "admin@scalecart.io", password: "Password123!" },
@@ -175,7 +175,7 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     stack: ["React 19", "TypeScript", "Express", "MongoDB", "Tailwind v4"],
     githubUrl: "https://github.com/sairajshinde/VaultLedger",
-    accent: "from-amber-500 to-orange-600",
+    accent: "from-[#4f1904] to-[#e7b97f]",
     demoAccounts: [
       { role: "Customer", email: "customer@vaultledger.io", password: "Password123!" },
       { role: "Admin", email: "admin@vaultledger.io", password: "Password123!" },
@@ -198,7 +198,7 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     stack: ["React Native", "Expo", "TypeScript", "Express", "MongoDB"],
     githubUrl: "https://github.com/sairajshinde/Rent-O-Gardener",
-    accent: "from-green-500 to-emerald-600",
+    accent: "from-[#283618] via-[#606c38] to-[#a1a86f]",
     demoAccounts: [
       { role: "Customer", email: "customer@rentogardener.io", password: "Password123!" },
       { role: "Gardener", email: "gardener@rentogardener.io", password: "Password123!" },
@@ -222,7 +222,7 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     stack: ["Angular 18", "TypeScript", "RxJS", "Express", "MongoDB"],
     githubUrl: "https://github.com/sairajshinde/SprintSync",
-    accent: "from-sky-500 to-cyan-600",
+    accent: "from-[#762c0a] to-[#a75a38]",
     demoAccounts: [
       { role: "Admin", email: "admin@sprintsync.io", password: "Password123!" },
       { role: "Member", email: "member@sprintsync.io", password: "Password123!" },
@@ -245,7 +245,7 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     stack: ["Angular 18", "TypeScript", "RxJS", "Express", "MongoDB"],
     githubUrl: "https://github.com/sairajshinde/WealthPulse",
-    accent: "from-teal-500 to-emerald-600",
+    accent: "from-[#a75a38] to-[#e7b97f]",
     demoAccounts: [
       { role: "Investor", email: "investor@wealthpulse.io", password: "Password123!" },
     ],
