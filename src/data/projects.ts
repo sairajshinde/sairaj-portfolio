@@ -104,6 +104,9 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     stack: ["Angular 22", "TypeScript", "Express", "MongoDB", "Redis", "Tailwind v4"],
     githubUrl: "https://github.com/sairajshinde/PulseQueue",
+    liveUrl: "https://pulse-queue-five.vercel.app",
+    apiHealthUrl: "https://pulse-queue-five.vercel.app/api/health",
+    apiDocsUrl: "https://pulse-queue-five.vercel.app/api-docs",
     accent: "from-[#122311] to-[#ad8820]",
     demoAccounts: [
       { role: "Admin", email: "admin@pulsequeue.io", password: "Password123!" },
@@ -128,6 +131,9 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     stack: ["Angular 22", "TypeScript", "Express", "MySQL", "Sequelize", "Redis", "Docker"],
     githubUrl: "https://github.com/sairajshinde/DistriFlow",
+    liveUrl: "https://distriflow-cyan.vercel.app",
+    apiHealthUrl: "https://distriflow-cyan.vercel.app/api/health",
+    apiDocsUrl: "https://distriflow-cyan.vercel.app/api-docs",
     accent: "from-[#444f24] to-[#b6bbd9]",
     demoAccounts: [
       { role: "Admin", email: "admin@distriflow.io", password: "Password123!" },
@@ -152,6 +158,9 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     stack: ["Angular 22", "TypeScript", "Express", "MongoDB", "Redis", "Tailwind v4"],
     githubUrl: "https://github.com/sairajshinde/ScaleCart",
+    liveUrl: "https://scalecart-bice.vercel.app",
+    apiHealthUrl: "https://scalecart-bice.vercel.app/api/health",
+    apiDocsUrl: "https://scalecart-bice.vercel.app/api-docs",
     accent: "from-[#90844a] to-[#ad8820]",
     demoAccounts: [
       { role: "Customer", email: "customer@scalecart.io", password: "Password123!" },
@@ -175,6 +184,9 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     stack: ["React 19", "TypeScript", "Express", "MongoDB", "Tailwind v4"],
     githubUrl: "https://github.com/sairajshinde/VaultLedger",
+    liveUrl: "https://vaultledger-psi.vercel.app",
+    apiHealthUrl: "https://vaultledger-psi.vercel.app/api/health",
+    apiDocsUrl: "https://vaultledger-psi.vercel.app/api-docs",
     accent: "from-[#212413] to-[#90844a]",
     demoAccounts: [
       { role: "Customer", email: "customer@vaultledger.io", password: "Password123!" },
@@ -198,6 +210,9 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     stack: ["React Native", "Expo", "TypeScript", "Express", "MongoDB"],
     githubUrl: "https://github.com/sairajshinde/Rent-O-Gardener",
+    liveUrl: "https://rent-o-gardener.vercel.app/api-docs",
+    apiHealthUrl: "https://rent-o-gardener.vercel.app/api/health",
+    apiDocsUrl: "https://rent-o-gardener.vercel.app/api-docs",
     accent: "from-[#283618] via-[#606c38] to-[#a1a86f]",
     demoAccounts: [
       { role: "Customer", email: "customer@rentogardener.io", password: "Password123!" },
@@ -222,6 +237,9 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     stack: ["Angular 18", "TypeScript", "RxJS", "Express", "MongoDB"],
     githubUrl: "https://github.com/sairajshinde/SprintSync",
+    liveUrl: "https://sprintsync-kappa.vercel.app",
+    apiHealthUrl: "https://sprintsync-kappa.vercel.app/api/health",
+    apiDocsUrl: "https://sprintsync-kappa.vercel.app/api-docs",
     accent: "from-[#444f24] to-[#90844a]",
     demoAccounts: [
       { role: "Admin", email: "admin@sprintsync.io", password: "Password123!" },
@@ -245,6 +263,9 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     stack: ["Angular 18", "TypeScript", "RxJS", "Express", "MongoDB"],
     githubUrl: "https://github.com/sairajshinde/WealthPulse",
+    liveUrl: "https://wealthpulse-flax.vercel.app",
+    apiHealthUrl: "https://wealthpulse-flax.vercel.app/api/health",
+    apiDocsUrl: "https://wealthpulse-flax.vercel.app/api-docs",
     accent: "from-[#ad8820] to-[#b6bbd9]",
     demoAccounts: [
       { role: "Investor", email: "investor@wealthpulse.io", password: "Password123!" },
