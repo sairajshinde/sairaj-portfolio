@@ -95,14 +95,14 @@ export const PROJECTS: PortfolioProject[] = [
     description:
       "Background job orchestration console featuring idempotent enqueueing, exponential backoff retries with jitter, Dead-Letter Queue (DLQ) replay, and HMAC-SHA256 signed webhook deliveries.",
     architectureNote:
-      "React 19 + Recharts observability console talking to an Express/TypeScript API and atomic MongoDB polling worker, with optional Redis TLS caching and HTTP-only refresh token rotation.",
+      "Angular 22 (zoneless + Signals) observability console talking to an Express/TypeScript API and atomic MongoDB polling worker, with optional Redis TLS caching and HTTP-only refresh token rotation.",
     highlights: [
       "Partial unique index on idempotencyKey prevents duplicate execution",
       "Atomic job claim loop respects per-queue concurrency and pause flags",
       "HMAC-SHA256 webhook signatures with secret rotation & live test pings",
       "24h throughput charts plus p50/p95 worker execution latency",
     ],
-    stack: ["React 19", "TypeScript", "Express", "MongoDB", "Redis", "Tailwind v4", "Recharts"],
+    stack: ["Angular 22", "TypeScript", "Express", "MongoDB", "Redis", "Tailwind v4"],
     githubUrl: "https://github.com/sairajshinde/PulseQueue",
     accent: "from-emerald-500 to-teal-600",
     demoAccounts: [
@@ -119,14 +119,14 @@ export const PROJECTS: PortfolioProject[] = [
     description:
       "Enterprise supply chain portal managing partner onboarding approvals, SKU inventory with low-stock alerts, spec sheet documents, ACID-transactional purchase orders, and 6-month revenue analytics.",
     architectureNote:
-      "Layered Express + TypeScript backend (routes → controllers → services → repositories) over Sequelize/MySQL 8 (SSL-ready for TiDB Cloud) with Redis caching and a React 19 Vite SPA.",
+      "Layered Express + TypeScript backend (routes → controllers → services → repositories) over Sequelize/MySQL 8 (SSL-ready for TiDB Cloud) with Redis caching and an Angular 22 SPA.",
     highlights: [
       "Row-level FOR UPDATE inventory locks prevent race-condition overselling",
       "Controlled order workflow (pending → approved → shipped → delivered)",
       "Automatic stock restoration on order cancellation",
       "Role-scoped onboarding approval queue (Admin, Distributor, Dealer)",
     ],
-    stack: ["React 19", "TypeScript", "Express", "MySQL", "Sequelize", "Redis", "Docker"],
+    stack: ["Angular 22", "TypeScript", "Express", "MySQL", "Sequelize", "Redis", "Docker"],
     githubUrl: "https://github.com/sairajshinde/DistriFlow",
     accent: "from-indigo-500 to-blue-600",
     demoAccounts: [
@@ -143,14 +143,14 @@ export const PROJECTS: PortfolioProject[] = [
     description:
       "Modern e-commerce storefront designed for flash-sale traffic spikes, with conditional atomic stock reservation, compensation rollback, idempotent checkout, and cart/order management.",
     architectureNote:
-      "React 19 + Tailwind v4 storefront connected to an Express/TypeScript API using MongoDB atomic findOneAndUpdate stock guards and optional Redis caching.",
+      "Angular 22 + Tailwind v4 storefront connected to an Express/TypeScript API using MongoDB atomic findOneAndUpdate stock guards and optional Redis caching.",
     highlights: [
       "Conditional atomic stock decrement prevents overselling under concurrency",
       "Automatic compensation rollback if a subsequent cart line sells out",
       "Idempotent checkout keys block double orders on client retries",
       "Flash-sale filtering, slide-over cart drawer, and order history",
     ],
-    stack: ["React 19", "TypeScript", "Express", "MongoDB", "Redis", "Tailwind v4"],
+    stack: ["Angular 22", "TypeScript", "Express", "MongoDB", "Redis", "Tailwind v4"],
     githubUrl: "https://github.com/sairajshinde/ScaleCart",
     accent: "from-violet-500 to-purple-600",
     demoAccounts: [
