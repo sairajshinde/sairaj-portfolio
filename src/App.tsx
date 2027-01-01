@@ -1,23 +1,30 @@
 import { useEffect, useState } from "react";
 import {
+  Activity,
   ArrowUpRight,
+  Briefcase,
   Check,
   Code2,
   Copy,
+  Database,
   ExternalLink,
   Github,
+  GraduationCap,
   Layers,
+  Linkedin,
   Mail,
+  MapPin,
   Moon,
+  Phone,
   ShieldCheck,
   Sun,
   Terminal,
   X,
-  Database,
-  Activity,
 } from "lucide-react";
 import {
+  EDUCATION,
   ENGINEERING_PILLARS,
+  EXPERIENCE,
   PROFILE,
   PROJECTS,
   TECH_GROUPS,
@@ -26,7 +33,6 @@ import {
 } from "./data/projects";
 
 const CATEGORIES: ProjectCategory[] = ["All", "Systems", "Full-Stack", "Angular", "Mobile"];
-
 const PILLAR_ICONS = [Terminal, ShieldCheck, Database, Activity];
 
 export function App() {
@@ -76,6 +82,9 @@ export function App() {
           </a>
 
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-400">
+            <a href="#experience" className="hover:text-slate-900 dark:hover:text-white transition-colors">
+              Experience
+            </a>
             <a href="#projects" className="hover:text-slate-900 dark:hover:text-white transition-colors">
               Projects
             </a>
@@ -92,11 +101,20 @@ export function App() {
 
           <div className="flex items-center gap-2">
             <a
+              href={PROFILE.linkedinUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors"
+              aria-label="LinkedIn"
+            >
+              <Linkedin className="h-4 w-4" />
+            </a>
+            <a
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noreferrer"
               className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors"
-              aria-label="GitHub Profile"
+              aria-label="GitHub"
             >
               <Github className="h-4 w-4" />
             </a>
@@ -116,9 +134,15 @@ export function App() {
         {/* Hero */}
         <section className="py-16 sm:py-24 border-b border-slate-200 dark:border-slate-800/80">
           <div className="max-w-3xl space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300">
-              <Layers className="h-3.5 w-3.5" />
-              {PROFILE.role}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300">
+                <Layers className="h-3.5 w-3.5" />
+                {PROFILE.role}
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+                <MapPin className="h-3.5 w-3.5" />
+                {PROFILE.location}
+              </span>
             </div>
 
             <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08]">
@@ -138,22 +162,94 @@ export function App() {
                 <ArrowUpRight className="h-4 w-4" />
               </a>
               <a
+                href={PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2.5 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              >
+                <Linkedin className="h-4 w-4" />
+                LinkedIn
+              </a>
+              <a
                 href={PROFILE.githubUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-5 py-2.5 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2.5 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
               >
                 <Github className="h-4 w-4" />
                 GitHub
               </a>
               <a
-                href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-5 py-2.5 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                href={PROFILE.leetcodeUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2.5 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
               >
-                <Mail className="h-4 w-4" />
-                {PROFILE.email}
+                <Code2 className="h-4 w-4" />
+                LeetCode
               </a>
             </div>
+          </div>
+        </section>
+
+        {/* Experience & Education */}
+        <section id="experience" className="py-16 sm:py-20 space-y-10 border-b border-slate-200 dark:border-slate-800/80">
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight flex items-center gap-2.5">
+              <Briefcase className="h-6 w-6 text-emerald-500" />
+              Experience
+            </h2>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+              Enterprise ERP, industrial configuration platforms, AI-assisted SQL tooling, and performance tuning.
+            </p>
+          </div>
+
+          <div className="space-y-5">
+            {EXPERIENCE.map((exp) => (
+              <div
+                key={exp.company}
+                className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-6 space-y-4"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <h3 className="text-lg font-bold tracking-tight">{exp.role}</h3>
+                    <p className="text-sm font-medium text-emerald-600 dark:text-emerald-400">
+                      {exp.company} • {exp.location}
+                      {exp.product ? ` • ${exp.product}` : ""}
+                    </p>
+                  </div>
+                  <span className="rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-1 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    {exp.period}
+                  </span>
+                </div>
+
+                <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  {exp.bullets.map((bullet) => (
+                    <li key={bullet} className="flex items-start gap-2.5">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-start gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                <GraduationCap className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="font-bold text-sm sm:text-base">{EDUCATION.degree}</h3>
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                  {EDUCATION.institution}
+                </p>
+              </div>
+            </div>
+            <span className="rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-1 text-xs font-semibold text-slate-600 dark:text-slate-300">
+              {EDUCATION.period}
+            </span>
           </div>
         </section>
 
@@ -194,16 +290,14 @@ export function App() {
                 <div className={`h-1.5 w-full bg-gradient-to-r ${project.accent}`} />
 
                 <div className="flex flex-1 flex-col p-6 space-y-4">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <span className="inline-block rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-2">
-                        {project.category}
-                      </span>
-                      <h3 className="text-xl font-bold tracking-tight">{project.name}</h3>
-                      <p className="text-xs font-medium text-emerald-600 dark:text-emerald-400 mt-0.5">
-                        {project.tagline}
-                      </p>
-                    </div>
+                  <div>
+                    <span className="inline-block rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-2">
+                      {project.category}
+                    </span>
+                    <h3 className="text-xl font-bold tracking-tight">{project.name}</h3>
+                    <p className="text-xs font-medium text-emerald-600 dark:text-emerald-400 mt-0.5">
+                      {project.tagline}
+                    </p>
                   </div>
 
                   <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -297,9 +391,7 @@ export function App() {
 
         {/* Tech Stack */}
         <section id="stack" className="py-16 sm:py-20 space-y-8 border-b border-slate-200 dark:border-slate-800/80">
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Tech Stack</h2>
-          </div>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Tech Stack</h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {TECH_GROUPS.map((group) => (
@@ -327,10 +419,10 @@ export function App() {
           <div className="space-y-1.5">
             <h2 className="text-2xl font-bold tracking-tight">Get in touch</h2>
             <p className="text-sm text-slate-500 dark:text-slate-400">
-              Open to discussing architecture, full-stack engineering roles, or collaborations.
+              {PROFILE.location} • Open to full-stack engineering roles and collaborations.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <a
               href={`mailto:${PROFILE.email}`}
               className="inline-flex items-center gap-2 rounded-xl bg-slate-900 dark:bg-white px-4 py-2.5 text-sm font-semibold text-white dark:text-slate-950 hover:opacity-90 transition-opacity"
@@ -339,13 +431,20 @@ export function App() {
               {PROFILE.email}
             </a>
             <a
-              href={PROFILE.githubUrl}
+              href={`tel:${PROFILE.phone.replace(/\s+/g, "")}`}
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 px-4 py-2.5 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors"
+            >
+              <Phone className="h-4 w-4" />
+              {PROFILE.phone}
+            </a>
+            <a
+              href={PROFILE.linkedinUrl}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 px-4 py-2.5 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors"
             >
-              <Github className="h-4 w-4" />
-              github.com/{PROFILE.handle}
+              <Linkedin className="h-4 w-4" />
+              LinkedIn
             </a>
           </div>
         </footer>

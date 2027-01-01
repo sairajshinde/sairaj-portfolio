@@ -24,14 +24,62 @@ export interface PortfolioProject {
   demoAccounts: DemoAccount[];
 }
 
+export interface ExperienceItem {
+  company: string;
+  role: string;
+  period: string;
+  location: string;
+  product?: string;
+  bullets: string[];
+}
+
 export const PROFILE = {
   name: "Sairaj Shinde",
   handle: "sairajshinde",
-  role: "Full-Stack Software Engineer",
+  role: "Full Stack Developer • 3+ Years Experience",
+  location: "Mumbai, India (Open to Relocate)",
+  phone: "+91 8928607771",
   email: "shindesairaj13@gmail.com",
   githubUrl: "https://github.com/sairajshinde",
+  linkedinUrl: "https://linkedin.com/in/sairaj-shinde-99930821a",
+  leetcodeUrl: "https://leetcode.com/u/shindesairaj13",
   summary:
-    "I design and ship full-stack web, mobile, and backend systems with strict TypeScript, Express, React, Angular, MySQL, MongoDB, and Redis — focused on transactional correctness, clean API contracts, and reliable deployment.",
+    "Full Stack Developer with 3 years 4 months of experience building enterprise web and cross-platform mobile applications with Angular, React, React Native (Expo), Node.js, Express.js, TypeScript, MySQL, and MongoDB — plus AI-powered workflows with Gemini AI APIs.",
+};
+
+export const EXPERIENCE: ExperienceItem[] = [
+  {
+    company: "STULZ India",
+    role: "Full Stack Developer",
+    period: "Aug 2025 – Present",
+    location: "Mumbai, India",
+    product: "ONESELECT (ONS)",
+    bullets: [
+      "Engineer and maintain enterprise full-stack features for ONESELECT (ONS), an industrial cooling configuration platform built with Angular, Node.js, Express.js, and MySQL.",
+      "Architect modular RESTful APIs and reusable Angular components with RxJS to streamline multi-step equipment configuration and business workflows.",
+      "Built an AI-powered SQL Assistant using the Gemini AI API to convert natural-language prompts into executable SQL with server-side schema validation and read-only execution guards.",
+      "Engineered backend calculation logic and dynamic pricing rules for the Product Costing Module, improving query speed through SQL restructuring, indexing, and execution-plan analysis.",
+      "Implemented custom Google Analytics 4 (GA4) event instrumentation and resolved production defects with QA and Product Owners across Agile release cycles.",
+    ],
+  },
+  {
+    company: "JDS Pvt. Ltd.",
+    role: "Junior Software Programmer (Full Stack)",
+    period: "Aug 2023 – Mar 2025",
+    location: "Mumbai, India",
+    product: "JiBe Shipping ERP",
+    bullets: [
+      "Built and maintained core ERP modules for JiBe Shipping ERP (Crew Management, Vessel Management, Maintenance Management, and Reporting Dashboards) using Angular, Node.js, Express.js, and MySQL.",
+      "Developed reusable Angular and PrimeNG UI components integrated with REST APIs to standardize Crew and Vessel operations.",
+      "Diagnosed slow SQL queries and multi-table joins across production ERP databases, resolving high-priority defects and improving data retrieval reliability.",
+    ],
+  },
+];
+
+export const EDUCATION = {
+  degree: "Bachelor of Engineering (B.E.) in Information Technology",
+  institution: "Shah & Anchor Kutchhi Engineering College, Mumbai University",
+  period: "2019 – 2023",
 };
 
 /**
@@ -216,32 +264,32 @@ export const ENGINEERING_PILLARS = [
       "Short-lived JWT access tokens paired with HTTP-only rotating refresh cookies stored as SHA-256 hashes, cross-site CORS support, Helmet, and rate limits.",
   },
   {
-    title: "Data Integrity & Cloud Readiness",
+    title: "Data Integrity & SQL Tuning",
     description:
-      "Row-level locks, conditional atomic decrements, idempotency keys, SSL/TLS connection support (Atlas, TiDB Cloud, Upstash), and idempotent seed scripts.",
+      "Row-level locks, conditional atomic decrements, idempotency keys, execution-plan indexing, and SSL/TLS cloud connections (Atlas, TiDB Cloud, Upstash).",
   },
   {
     title: "Observability & CI/CD",
     description:
-      "Structured JSON logging with Pino, OpenAPI/Swagger docs at /api-docs, active /api/health dependency probes, Docker Compose, and GitHub Actions CI.",
+      "Structured JSON logging with Pino, OpenAPI/Swagger docs at /api-docs, active /api/health probes, GA4 instrumentation, Docker Compose, and GitHub Actions.",
   },
 ];
 
 export const TECH_GROUPS = [
   {
     label: "Frontend & Mobile",
-    items: ["React 19", "Angular 18", "React Native", "Expo", "TypeScript", "Vite", "Tailwind CSS v4", "RxJS", "Recharts"],
+    items: ["Angular", "React 19", "React Native", "Expo", "TypeScript", "JavaScript (ES6+)", "RxJS", "PrimeNG", "Tailwind CSS", "SCSS"],
   },
   {
-    label: "Backend & APIs",
-    items: ["Node.js", "Express", "REST APIs", "Zod", "JWT & RBAC", "Swagger / OpenAPI", "Pino Logging", "HMAC Webhooks"],
+    label: "Backend & AI",
+    items: ["Node.js", "Express.js", "REST APIs", "Gemini AI API", "Webhooks", "BullMQ", "Socket.io", "JWT & RBAC", "Zod", "Swagger / OpenAPI"],
   },
   {
     label: "Databases & Caching",
-    items: ["MySQL 8", "Sequelize", "MongoDB", "Mongoose", "Redis", "TiDB Cloud", "MongoDB Atlas", "Upstash"],
+    items: ["MySQL", "MongoDB", "Mongoose", "Sequelize", "Redis", "Schema Design", "Indexing", "Execution Plans", "Transactions"],
   },
   {
-    label: "DevOps & Delivery",
-    items: ["Docker Compose", "GitHub Actions", "Vercel", "Render", "Git", "ESLint"],
+    label: "Cloud, DevOps & Tools",
+    items: ["Docker", "GitHub Actions", "Azure DevOps", "AWS", "Azure", "Vercel", "Render", "GA4", "Git", "Postman"],
   },
 ];
