@@ -1,0 +1,247 @@
+export type ProjectCategory = "All" | "Systems" | "Full-Stack" | "Angular" | "Mobile";
+
+export interface DemoAccount {
+  role: string;
+  email: string;
+  password: string;
+}
+
+export interface PortfolioProject {
+  id: string;
+  name: string;
+  tagline: string;
+  category: Exclude<ProjectCategory, "All">;
+  description: string;
+  architectureNote: string;
+  highlights: string[];
+  stack: string[];
+  githubUrl: string;
+  /** Fill these in once each Vercel frontend / Render backend is live */
+  liveUrl?: string;
+  apiHealthUrl?: string;
+  apiDocsUrl?: string;
+  accent: string;
+  demoAccounts: DemoAccount[];
+}
+
+export const PROFILE = {
+  name: "Sairaj Shinde",
+  handle: "sairajshinde",
+  role: "Full-Stack Software Engineer",
+  email: "shindesairaj13@gmail.com",
+  githubUrl: "https://github.com/sairajshinde",
+  summary:
+    "I design and ship full-stack web, mobile, and backend systems with strict TypeScript, Express, React, Angular, MySQL, MongoDB, and Redis — focused on transactional correctness, clean API contracts, and reliable deployment.",
+};
+
+/**
+ * Single source of truth for all portfolio projects.
+ * Add liveUrl / apiHealthUrl / apiDocsUrl as each app goes live on Vercel / Render.
+ */
+export const PROJECTS: PortfolioProject[] = [
+  {
+    id: "pulsequeue",
+    name: "PulseQueue",
+    tagline: "Distributed Job Queue & Webhook Reliability Platform",
+    category: "Systems",
+    description:
+      "Background job orchestration console featuring idempotent enqueueing, exponential backoff retries with jitter, Dead-Letter Queue (DLQ) replay, and HMAC-SHA256 signed webhook deliveries.",
+    architectureNote:
+      "React 19 + Recharts observability console talking to an Express/TypeScript API and atomic MongoDB polling worker, with optional Redis TLS caching and HTTP-only refresh token rotation.",
+    highlights: [
+      "Partial unique index on idempotencyKey prevents duplicate execution",
+      "Atomic job claim loop respects per-queue concurrency and pause flags",
+      "HMAC-SHA256 webhook signatures with secret rotation & live test pings",
+      "24h throughput charts plus p50/p95 worker execution latency",
+    ],
+    stack: ["React 19", "TypeScript", "Express", "MongoDB", "Redis", "Tailwind v4", "Recharts"],
+    githubUrl: "https://github.com/sairajshinde/PulseQueue",
+    accent: "from-emerald-500 to-teal-600",
+    demoAccounts: [
+      { role: "Admin", email: "admin@pulsequeue.io", password: "Password123!" },
+      { role: "Operator", email: "operator@pulsequeue.io", password: "Password123!" },
+      { role: "Viewer", email: "viewer@pulsequeue.io", password: "Password123!" },
+    ],
+  },
+  {
+    id: "distriflow",
+    name: "DistriFlow",
+    tagline: "B2B Dealer & Distributor ERP Portal",
+    category: "Full-Stack",
+    description:
+      "Enterprise supply chain portal managing partner onboarding approvals, SKU inventory with low-stock alerts, spec sheet documents, ACID-transactional purchase orders, and 6-month revenue analytics.",
+    architectureNote:
+      "Layered Express + TypeScript backend (routes → controllers → services → repositories) over Sequelize/MySQL 8 (SSL-ready for TiDB Cloud) with Redis caching and a React 19 Vite SPA.",
+    highlights: [
+      "Row-level FOR UPDATE inventory locks prevent race-condition overselling",
+      "Controlled order workflow (pending → approved → shipped → delivered)",
+      "Automatic stock restoration on order cancellation",
+      "Role-scoped onboarding approval queue (Admin, Distributor, Dealer)",
+    ],
+    stack: ["React 19", "TypeScript", "Express", "MySQL", "Sequelize", "Redis", "Docker"],
+    githubUrl: "https://github.com/sairajshinde/DistriFlow",
+    accent: "from-indigo-500 to-blue-600",
+    demoAccounts: [
+      { role: "Admin", email: "admin@distriflow.io", password: "Password123!" },
+      { role: "Distributor", email: "distributor@distriflow.io", password: "Password123!" },
+      { role: "Dealer", email: "dealer@distriflow.io", password: "Password123!" },
+    ],
+  },
+  {
+    id: "scalecart",
+    name: "ScaleCart",
+    tagline: "High-Concurrency Flash-Sale Storefront",
+    category: "Systems",
+    description:
+      "Modern e-commerce storefront designed for flash-sale traffic spikes, with conditional atomic stock reservation, compensation rollback, idempotent checkout, and cart/order management.",
+    architectureNote:
+      "React 19 + Tailwind v4 storefront connected to an Express/TypeScript API using MongoDB atomic findOneAndUpdate stock guards and optional Redis caching.",
+    highlights: [
+      "Conditional atomic stock decrement prevents overselling under concurrency",
+      "Automatic compensation rollback if a subsequent cart line sells out",
+      "Idempotent checkout keys block double orders on client retries",
+      "Flash-sale filtering, slide-over cart drawer, and order history",
+    ],
+    stack: ["React 19", "TypeScript", "Express", "MongoDB", "Redis", "Tailwind v4"],
+    githubUrl: "https://github.com/sairajshinde/ScaleCart",
+    accent: "from-violet-500 to-purple-600",
+    demoAccounts: [
+      { role: "Customer", email: "customer@scalecart.io", password: "Password123!" },
+      { role: "Admin", email: "admin@scalecart.io", password: "Password123!" },
+    ],
+  },
+  {
+    id: "vaultledger",
+    name: "VaultLedger",
+    tagline: "Atomic Peer-to-Peer Banking Ledger",
+    category: "Full-Stack",
+    description:
+      "Full-stack banking and account transfer ledger refactored from legacy JavaScript into strict TypeScript with numeric balances, single-endpoint atomic debits, and audit-ready transfer references.",
+    architectureNote:
+      "React 19 Vite SPA backed by an Express/TypeScript MongoDB API enforcing conditional debits, compensating refunds on credit failure, and rotating HTTP-only JWT sessions.",
+    highlights: [
+      "Atomic conditional debit prevents overdrafts and negative balances",
+      "Idempotency keys prevent duplicate transfers on network retries",
+      "Full refactor from legacy CRA/JS eliminating hardcoded credentials",
+      "Complete account directory and live transfer reference ledger",
+    ],
+    stack: ["React 19", "TypeScript", "Express", "MongoDB", "Tailwind v4"],
+    githubUrl: "https://github.com/sairajshinde/VaultLedger",
+    accent: "from-amber-500 to-orange-600",
+    demoAccounts: [
+      { role: "Customer", email: "customer@vaultledger.io", password: "Password123!" },
+      { role: "Admin", email: "admin@vaultledger.io", password: "Password123!" },
+    ],
+  },
+  {
+    id: "rent-o-gardener",
+    name: "Rent-O-Gardener",
+    tagline: "On-Demand Gardening Services Marketplace (Mobile)",
+    category: "Mobile",
+    description:
+      "Cross-platform Expo React Native mobile app and Express/MongoDB API enabling customers to discover verified local gardeners, filter by city/specialty, book appointments, and submit ratings.",
+    architectureNote:
+      "Expo React Native TypeScript client with Axios JWT refresh interceptor paired with a Node.js + Express + Mongoose API featuring server-side booking totals and review aggregation.",
+    highlights: [
+      "Verified gardener search across city, specialty, and hourly rate",
+      "Server-calculated booking totals and enforced status state machine",
+      "Post-completion reviews auto-recompute average gardener rating",
+      "RBAC scopes for Customer, Gardener, and Admin roles",
+    ],
+    stack: ["React Native", "Expo", "TypeScript", "Express", "MongoDB"],
+    githubUrl: "https://github.com/sairajshinde/Rent-O-Gardener",
+    accent: "from-green-500 to-emerald-600",
+    demoAccounts: [
+      { role: "Customer", email: "customer@rentogardener.io", password: "Password123!" },
+      { role: "Gardener", email: "gardener@rentogardener.io", password: "Password123!" },
+      { role: "Admin", email: "admin@rentogardener.io", password: "Password123!" },
+    ],
+  },
+  {
+    id: "sprintsync",
+    name: "SprintSync",
+    tagline: "Team Task & Sprint Management Platform",
+    category: "Angular",
+    description:
+      "Angular 18 + TypeScript task manager upgraded to a full-stack monorepo with assignee-scoped sprint tasks, priority tags, due dates, and an Express/MongoDB API.",
+    architectureNote:
+      "Angular 18 frontend using strict TypeScript paired with a clean Express + Mongoose REST API supporting JWT access/refresh rotation and Swagger docs.",
+    highlights: [
+      "Assignee-scoped tasks with status workflow (todo → in_progress → done)",
+      "Priority levels, due date tracking, and clean team member switching",
+      "Fixed legacy localStorage sync & colliding day-of-month task IDs",
+      "Idempotent seed data and OpenAPI documentation at /api-docs",
+    ],
+    stack: ["Angular 18", "TypeScript", "RxJS", "Express", "MongoDB"],
+    githubUrl: "https://github.com/sairajshinde/SprintSync",
+    accent: "from-sky-500 to-cyan-600",
+    demoAccounts: [
+      { role: "Admin", email: "admin@sprintsync.io", password: "Password123!" },
+      { role: "Member", email: "member@sprintsync.io", password: "Password123!" },
+    ],
+  },
+  {
+    id: "wealthpulse",
+    name: "WealthPulse",
+    tagline: "Investment Growth & Scenario Projection Tool",
+    category: "Angular",
+    description:
+      "Interactive compound-interest calculator upgraded into a full-stack Angular 18 standalone + Express/MongoDB application for calculating and saving long-term investment projections.",
+    architectureNote:
+      "Angular 18 standalone components backed by a TypeScript Express/Mongoose API persisting user-owned growth scenarios with server-computed compounding schedules.",
+    highlights: [
+      "Instant year-by-year compounding schedule via POST /api/projections/calculate",
+      "Authenticated saved scenarios for comparing risk/return assumptions",
+      "Clean Angular 18 standalone component architecture",
+      "Seeded conservative, balanced, and aggressive retirement profiles",
+    ],
+    stack: ["Angular 18", "TypeScript", "RxJS", "Express", "MongoDB"],
+    githubUrl: "https://github.com/sairajshinde/WealthPulse",
+    accent: "from-teal-500 to-emerald-600",
+    demoAccounts: [
+      { role: "Investor", email: "investor@wealthpulse.io", password: "Password123!" },
+    ],
+  },
+];
+
+export const ENGINEERING_PILLARS = [
+  {
+    title: "Strict TypeScript & Layered APIs",
+    description:
+      "Every backend separates routing, controllers, services, repositories, and Zod validators with strict compiler checks and centralized error handling.",
+  },
+  {
+    title: "Secure Session Architecture",
+    description:
+      "Short-lived JWT access tokens paired with HTTP-only rotating refresh cookies stored as SHA-256 hashes, cross-site CORS support, Helmet, and rate limits.",
+  },
+  {
+    title: "Data Integrity & Cloud Readiness",
+    description:
+      "Row-level locks, conditional atomic decrements, idempotency keys, SSL/TLS connection support (Atlas, TiDB Cloud, Upstash), and idempotent seed scripts.",
+  },
+  {
+    title: "Observability & CI/CD",
+    description:
+      "Structured JSON logging with Pino, OpenAPI/Swagger docs at /api-docs, active /api/health dependency probes, Docker Compose, and GitHub Actions CI.",
+  },
+];
+
+export const TECH_GROUPS = [
+  {
+    label: "Frontend & Mobile",
+    items: ["React 19", "Angular 18", "React Native", "Expo", "TypeScript", "Vite", "Tailwind CSS v4", "RxJS", "Recharts"],
+  },
+  {
+    label: "Backend & APIs",
+    items: ["Node.js", "Express", "REST APIs", "Zod", "JWT & RBAC", "Swagger / OpenAPI", "Pino Logging", "HMAC Webhooks"],
+  },
+  {
+    label: "Databases & Caching",
+    items: ["MySQL 8", "Sequelize", "MongoDB", "Mongoose", "Redis", "TiDB Cloud", "MongoDB Atlas", "Upstash"],
+  },
+  {
+    label: "DevOps & Delivery",
+    items: ["Docker Compose", "GitHub Actions", "Vercel", "Render", "Git", "ESLint"],
+  },
+];
